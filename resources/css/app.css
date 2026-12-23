@@ -1,0 +1,202 @@
+@import 'tailwindcss';
+
+@source '../**/*.blade.php';
+@source '../**/*.jsx';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    color-scheme: light;
+    --bg: #f6f7f8;
+    --surface: #ffffff;
+    --fg: #182b3a;
+    --muted: #647587;
+    --line: #dfe6e9;
+    --brand: #173c54;
+    --brand-fg: #ffffff;
+    --accent: #1c776c;
+    --accent-soft: #e6f2ef;
+}
+
+.dark {
+    color-scheme: dark;
+    --bg: #101b24;
+    --surface: #172630;
+    --fg: #edf3f5;
+    --muted: #a4b4bd;
+    --line: #2b3c47;
+    --brand: #b7d5e0;
+    --brand-fg: #12232d;
+    --accent: #72c4b5;
+    --accent-soft: #203b3a;
+}
+
+@theme inline {
+    --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-fg: var(--fg);
+    --color-muted: var(--muted);
+    --color-line: var(--line);
+    --color-brand: var(--brand);
+    --color-brand-fg: var(--brand-fg);
+    --color-accent: var(--accent);
+    --color-accent-soft: var(--accent-soft);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 87% 1%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 29rem),
+        var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+section[id] {
+    scroll-margin-top: 5.5rem;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.ajrak {
+    height: 5px;
+    background: linear-gradient(90deg, var(--accent) 0 18%, color-mix(in srgb, var(--accent) 22%, var(--bg)) 18% 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    * {
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.site-header {
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(16px);
+}
+
+.hero-grid {
+    background-image: radial-gradient(color-mix(in srgb, var(--line) 75%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(90deg, transparent, black);
+}
+
+.hero-card {
+    box-shadow: 0 24px 70px -38px color-mix(in srgb, var(--brand) 40%, transparent);
+}
+
+.button-primary {
+    background: var(--brand);
+    color: var(--brand-fg);
+}
+
+.button-primary:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+}
+
+.button-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.project-cover {
+    color: #173c54;
+}
+
+.project-cover-default {
+    background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--brand) 18%, var(--bg)));
+    color: var(--fg);
+}
+
+.project-cover-orbit {
+    border-color: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.project-cover-hospital {
+    background: linear-gradient(135deg, #dcefe9, #a9d8cd);
+}
+
+.project-cover-crm {
+    background: linear-gradient(135deg, #e1e9f6, #b8c9e7);
+}
+
+.project-cover-store {
+    background: linear-gradient(135deg, #f8edd8, #e9cb91);
+    color: #604519;
+}
+
+.project-cover-preview {
+    color: #ffffff;
+}
+
+.project-cover-exam {
+    background: linear-gradient(135deg, #eee6f5, #cfbce3);
+    color: #483568;
+}
+
+.project-cover-productivity {
+    background: linear-gradient(135deg, #f1e8dc, #dbc5a7);
+    color: #51402b;
+}
+
+.dark .project-cover-hospital {
+    background: linear-gradient(135deg, #244d46, #183832);
+    color: #e4f4ef;
+}
+
+.dark .project-cover-crm {
+    background: linear-gradient(135deg, #293d59, #1d2c43);
+    color: #e7eefb;
+}
+
+.dark .project-cover-store {
+    background: linear-gradient(135deg, #53452e, #3c3020);
+    color: #fff3d8;
+}
+
+.dark .project-cover-exam {
+    background: linear-gradient(135deg, #48395c, #342845);
+    color: #f2eafb;
+}
+
+.dark .project-cover-productivity {
+    background: linear-gradient(135deg, #514433, #3a3023);
+    color: #f5ead8;
+}
+
+.project-cover::after {
+    position: absolute;
+    right: -2rem;
+    bottom: -3.5rem;
+    width: 15rem;
+    height: 7rem;
+    border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+    border-radius: 50%;
+    content: '';
+    transform: rotate(-18deg);
+}
+
+@media (max-width: 640px) {
+    .hero-grid {
+        mask-image: linear-gradient(180deg, transparent, black);
+    }
+}
